@@ -1,3 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPOS=(
+  "adpbetty-one-way-vault"
+  "sovereign-global-law-hub"
+  "Brandy-lynn-snyder-studio"
+  "Versatile-Ui"
+  "raspberry-deploy-template"
+  "ldaputils"
+)
+
+for repo in "${REPOS[@]}"; do
+  if [[ -d "$repo/.git" ]]; then
+    echo "=== $repo ==="
+    git -C "$repo" remote -v
+    git -C "$repo" status -sb
+    git -C "$repo" log -n 1 --show-signature || true
+    echo
+  fi
+done
+
 ![Drupal VM Logo](https://raw.githubusercontent.com/geerlingguy/drupal-vm/master/docs/images/drupal-vm-logo.png)
 
 > **DEPRECATION NOTICE**: Drupal VM is no longer maintained, and no new releases will be made. See issue #2164 for details. Thank you to all users and maintainers over the past decade!
